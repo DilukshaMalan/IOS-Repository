@@ -2,7 +2,7 @@
 //  HomeView.swift
 //  TapFrenzy
 //
-//  App home screen — choose between TapFrenzy and GridFlash.
+//  App home screen — choose between TapFrenzy, GridFlash and Quiz Brain.
 //
 
 import SwiftUI
@@ -13,6 +13,7 @@ struct HomeView: View {
     // Read each game's saved high score — updates live when returning from a game
     @AppStorage("tapFrenzyHighScore") private var tapFrenzyBest: Int = 0
     @AppStorage("gridFlashHighScore") private var gridFlashBest: Int = 0
+    @AppStorage("quizHighScore")      private var quizBest: Int = 0
 
     var body: some View {
         NavigationStack {
@@ -88,13 +89,29 @@ struct HomeView: View {
                             )
                         }
                         .buttonStyle(HomeTilePress())
+
+                        // Quiz Brain tile
+                        NavigationLink(destination: QuizView()) {
+                            GameTile(
+                                title: "Quiz Brain",
+                                subtitle: "Answer 10 trivia questions, build your streak",
+                                tag: "TRIVIA",
+                                icon: "brain.head.profile",
+                                accentTop: Color(red: 0.6, green: 0.2, blue: 1.0),
+                                accentBottom: Color(red: 0.9, green: 0.1, blue: 0.5),
+                                decorSymbol: "?",
+                                stats: [("10", "Questions"), ("x3🔥", "Streak"), ("+15", "Bonus")],
+                                highScore: quizBest
+                            )
+                        }
+                        .buttonStyle(HomeTilePress())
                     }
                     .padding(.horizontal, 24)
 
                     Spacer()
 
                     // ── Footer ─────────────────────────────────────────
-                    Text("more games coming soon")
+                    Text("3 games · more coming soon")
                         .font(.system(size: 11, weight: .medium, design: .rounded))
                         .foregroundColor(.white.opacity(0.2))
                         .padding(.bottom, 36)
