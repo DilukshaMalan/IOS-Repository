@@ -99,6 +99,9 @@ struct GridFlashView: View {
     // MARK: Persistent High Score
     @AppStorage("gridFlashHighScore") private var highScore: Int = 0
 
+    // Session duration tracking
+    @State private var gameStartDate: Date = Date()
+
     // Navigation
     @State private var screen: AppScreen = .modeSelect
     @State private var gameMode: GameMode = .classic
@@ -141,6 +144,7 @@ struct GridFlashView: View {
         }
         .ignoresSafeArea()
         .preferredColorScheme(.dark)
+        .toolbar(.hidden, for: .tabBar)
     }
 
     // MARK: - Background
@@ -587,6 +591,26 @@ struct GridFlashView: View {
 
             actionButtons
 
+            // Share score button
+            ShareLink(
+                item: "I scored \(totalScore + levelScore) points in Grid Flash! ⚡ Level \(currentLevelIndex + 1) reached! #TapVerse",
+                subject: Text("My Grid Flash Score")
+            ) {
+                HStack(spacing: 8) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.system(size: 14, weight: .bold))
+                    Text("Share Score")
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                }
+                .foregroundColor(.cyan)
+                .padding(.vertical, 10)
+                .padding(.horizontal, 40)
+                .background(Color.cyan.opacity(0.10))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.cyan.opacity(0.35), lineWidth: 1))
+            }
+            .padding(.bottom, 4)
+
             Spacer()
         }
     }
@@ -659,6 +683,7 @@ struct GridFlashView: View {
         missedCount = 0
         timeRemaining = config.gameDuration
         flashMessage = nil
+        gameStartDate = Date()
 
         // Build tiles
         let count = config.gridSize * config.gridSize
@@ -764,6 +789,14 @@ struct GridFlashView: View {
             highScore = finalScore
             newHighScore = true
         }
+
+        // Save session
+        let duration = Int(Date().timeIntervalSince(gameStartDate))
+        SessionStore.shared.saveSession(
+            game: "Grid Flash",
+            score: finalScore,
+            durationSeconds: max(duration, currentConfig.gameDuration)
+        )
 
         // Classic: advance or game over based on score threshold
         if gameMode == .classic {

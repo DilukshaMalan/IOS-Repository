@@ -88,6 +88,9 @@ struct TapFrenzyView: View {
     // MARK: Persistent High Score
     @AppStorage("tapFrenzyHighScore") private var highScore: Int = 0
 
+    // Track session duration
+    @State private var gameStartDate: Date = Date()
+
     // MARK: Game State
     @State private var points = 0
     @State private var timeRemaining = 20          // ← 20 seconds
@@ -143,6 +146,13 @@ struct TapFrenzyView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Rectangle())
+                    .onTapGesture {
+                        // Tapping anywhere in the play area starts the game
+                        if !gameStarted && !gameOver {
+                            gameStarted = true
+                            gameStartDate = Date()
+                        }
+                    }
                 }
                 .blur(radius: gameOver ? 6 : 0)
 
@@ -160,6 +170,7 @@ struct TapFrenzyView: View {
             }
         }
         .ignoresSafeArea()
+        .toolbar(.hidden, for: .tabBar)
     }
 
     // MARK: - Background
@@ -405,6 +416,26 @@ struct TapFrenzyView: View {
                 .buttonStyle(TapScaleStyle())
                 .padding(.horizontal, 10)
                 .padding(.top, 4)
+
+                // Share score button
+                ShareLink(
+                    item: "I scored \(points) points in Tap Frenzy! 🎯 Can you beat me? #TapVerse",
+                    subject: Text("My Tap Frenzy Score")
+                ) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 14, weight: .bold))
+                        Text("Share Score")
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                    }
+                    .foregroundColor(.cyan)
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.cyan.opacity(0.10))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.cyan.opacity(0.35), lineWidth: 1))
+                }
+                .padding(.horizontal, 10)
             }
             .padding(30)
             .glassCard()
@@ -450,6 +481,13 @@ struct TapFrenzyView: View {
                 highScore = points
                 newHighScore = true
             }
+            // Save session
+            let duration = Int(Date().timeIntervalSince(gameStartDate))
+            SessionStore.shared.saveSession(
+                game: "Tap Frenzy",
+                score: points,
+                durationSeconds: max(duration, 20)
+            )
             withAnimation(.spring()) { gameOver = true }
         }
     }
@@ -458,6 +496,7 @@ struct TapFrenzyView: View {
     func handleTap(btn: GameButton, in size: CGSize) {
         if !gameStarted {
             gameStarted = true
+            gameStartDate = Date()
         }
         guard !gameOver else { return }
 

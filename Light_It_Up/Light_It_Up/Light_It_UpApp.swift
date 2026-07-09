@@ -1,17 +1,17 @@
 //
-//  Light_It_UpApp.swift
-//  Light_It_Up
+//  TapFrenzyApp.swift
+//  TapFrenzy
 //
-//  Created by Student2 on 2026-06-19.
+//  App entry point — launches MainTabView as the root screen.
 //
 
 import SwiftUI
 
 @main
-struct Light_It_UpApp: App {
+struct TapFrenzyApp: App {
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            MainTabView()
         }
     }
 }
