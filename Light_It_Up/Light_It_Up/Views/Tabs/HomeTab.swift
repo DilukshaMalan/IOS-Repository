@@ -1,39 +1,40 @@
-//
-//  HomeView.swift
-//  TapFrenzy
-//
-//  App home screen — choose between TapFrenzy, GridFlash and Quiz Brain.
-//
-
 import SwiftUI
 
-// MARK: - Home View
-struct HomeView: View {
-
-    // Bell binding passed from MainTabView — only HomeView owns the bell
-    @Binding var showDailyChallenge: Bool
-
+struct HomeTab: View {
+    @StateObject private var statsVM = StatsVM()
+    @StateObject private var tapVM: TapFrenzyVM
+    @StateObject private var lightVM: LightItUpVM
+    @StateObject private var quizVM: QuizRushVM
+    @State private var showDailyChallenge = false
+    
     @AppStorage("tapFrenzyHighScore") private var tapFrenzyBest: Int = 0
-    @AppStorage("gridFlashHighScore") private var gridFlashBest: Int = 0
-    @AppStorage("quizHighScore")      private var quizBest: Int = 0
-
+    @AppStorage("lightItUpHighScore") private var lightItUpBest: Int = 0
+    @AppStorage("QuizRushHighScore") private var quizBest: Int = 0
+    
+    init() {
+        let stats = StatsVM()
+        _statsVM = StateObject(wrappedValue: stats)
+        _tapVM = StateObject(wrappedValue: TapFrenzyVM(statsVM: stats))
+        _lightVM = StateObject(wrappedValue: LightItUpVM(statsVM: stats))
+        _quizVM = StateObject(wrappedValue: QuizRushVM(statsVM: stats))
+    }
+    
     var body: some View {
         NavigationStack {
             ZStack {
                 homeBackground
-
+                
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 0) {
-
-                        // ── Title Section ───────────────────────────────
+                        // Title Section
                         VStack(spacing: 6) {
-                            Text("ARCADE")
+                            Text("PLAY")
                                 .font(.system(size: 11, weight: .bold, design: .rounded))
                                 .foregroundColor(.white.opacity(0.30))
                                 .tracking(8)
-
+                            
                             HStack(spacing: 0) {
-                                Text("TAP")
+                                Text("PLAY")
                                     .font(.system(size: 42, weight: .black, design: .rounded))
                                     .foregroundStyle(
                                         LinearGradient(
@@ -41,7 +42,7 @@ struct HomeView: View {
                                             startPoint: .leading, endPoint: .trailing
                                         )
                                     )
-                                Text("VERSE")
+                                Text("HUB")
                                     .font(.system(size: 42, weight: .black, design: .rounded))
                                     .foregroundStyle(
                                         LinearGradient(
@@ -50,18 +51,17 @@ struct HomeView: View {
                                         )
                                     )
                             }
-
+                            
                             Text("choose your game")
                                 .font(.system(size: 13, weight: .medium, design: .rounded))
                                 .foregroundColor(.white.opacity(0.30))
                         }
                         .padding(.top, 24)
                         .padding(.bottom, 28)
-
-                        // ── Game Tiles ──────────────────────────────────
+                        
+                        // Game Tiles
                         VStack(spacing: 14) {
-
-                            NavigationLink(destination: TapFrenzyView()) {
+                            NavigationLink(destination: TapFrenzyView(vm: tapVM)) {
                                 GameTile(
                                     title: "Tap Frenzy",
                                     subtitle: "Tap the button before it runs away",
@@ -69,43 +69,43 @@ struct HomeView: View {
                                     icon: "hand.tap.fill",
                                     accentTop: Color(red: 0.1, green: 0.55, blue: 1.0),
                                     accentBottom: Color(red: 0.4, green: 0.1, blue: 0.9),
-                                    stats: [("20s", "Time"), ("+1/-1", "Points"), ("20+", "Frenzy")],
+                                    stats: [("20s", "Time"), ("+1/-1", "Points")],
                                     highScore: tapFrenzyBest
                                 )
                             }
                             .buttonStyle(HomeTilePress())
-
-                            NavigationLink(destination: GridFlashView()) {
+                            
+                            NavigationLink(destination: LightItUpView(vm: lightVM)) {
                                 GameTile(
-                                    title: "Grid Flash",
+                                    title: "Light It Up",
                                     subtitle: "Tap lit tiles before they go dark",
                                     tag: "REFLEX",
-                                    icon: "square.grid.3x3.fill",
+                                    icon: "lightbulb.fill",
                                     accentTop: Color(red: 0.0, green: 0.75, blue: 0.85),
                                     accentBottom: Color(red: 0.1, green: 0.35, blue: 0.9),
-                                    stats: [("4", "Levels"), ("6×6", "Grid"), ("25s", "Final")],
-                                    highScore: gridFlashBest
+                                    stats: [("4", "Levels"), ("6×6", "Grid")],
+                                    highScore: lightItUpBest
                                 )
                             }
                             .buttonStyle(HomeTilePress())
-
-                            NavigationLink(destination: QuizView()) {
+                            
+                            NavigationLink(destination: QuizRushView(vm: quizVM)) {
                                 GameTile(
-                                    title: "Quiz Brain",
+                                    title: "Quiz Rush",
                                     subtitle: "Answer trivia questions, build your streak",
                                     tag: "TRIVIA",
                                     icon: "brain.head.profile",
                                     accentTop: Color(red: 0.6, green: 0.2, blue: 1.0),
                                     accentBottom: Color(red: 0.9, green: 0.1, blue: 0.5),
-                                    stats: [("10", "Questions"), ("×3🔥", "Streak"), ("+15", "Bonus")],
+                                    stats: [("10", "Questions"), ("×3🔥", "Streak")],
                                     highScore: quizBest
                                 )
                             }
                             .buttonStyle(HomeTilePress())
                         }
                         .padding(.horizontal, 20)
-
-                        // ── Footer ──────────────────────────────────────
+                        
+                        // Footer
                         Text("3 games · more coming soon")
                             .font(.system(size: 11, weight: .medium, design: .rounded))
                             .foregroundColor(.white.opacity(0.18))
@@ -116,9 +116,9 @@ struct HomeView: View {
             }
             .ignoresSafeArea(edges: .top)
             .toolbar {
-                // Bell — daily challenges (left side)
+                // Bell - Daily Challenges (now navigates to DailyChallengeView)
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(action: { showDailyChallenge = true }) {
+                    NavigationLink(destination: DailyChallengeView()) {
                         ZStack {
                             Circle()
                                 .fill(Color.orange.opacity(0.14))
@@ -134,10 +134,10 @@ struct HomeView: View {
                         }
                     }
                 }
-
-                // Trophy — high scores (right side)
+                
+                // Trophy - High Scores
                 ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink(destination: HighScoreView()) {
+                    NavigationLink(destination: StatsTab().environmentObject(statsVM)) {
                         ZStack {
                             Circle()
                                 .fill(Color.yellow.opacity(0.12))
@@ -158,7 +158,7 @@ struct HomeView: View {
         }
         .preferredColorScheme(.dark)
     }
-
+    
     // MARK: - Background
     var homeBackground: some View {
         ZStack {
@@ -201,14 +201,10 @@ struct GameTile: View {
     let accentBottom: Color
     let stats: [(String, String)]
     let highScore: Int
-
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-
-            // ── Row 1: Tag  ·  Best Score  ·  Icon ─────────────────────
             HStack(alignment: .center, spacing: 10) {
-
-                // Genre tag
                 Text(tag)
                     .font(.system(size: 10, weight: .black, design: .rounded))
                     .foregroundColor(accentTop)
@@ -218,10 +214,9 @@ struct GameTile: View {
                     .background(accentTop.opacity(0.14))
                     .clipShape(Capsule())
                     .overlay(Capsule().stroke(accentTop.opacity(0.35), lineWidth: 1))
-
+                
                 Spacer()
-
-                // Best score badge
+                
                 if highScore > 0 {
                     HStack(spacing: 4) {
                         Image(systemName: "trophy.fill")
@@ -237,8 +232,7 @@ struct GameTile: View {
                     .clipShape(Capsule())
                     .overlay(Capsule().stroke(Color.yellow.opacity(0.30), lineWidth: 1))
                 }
-
-                // Icon bubble
+                
                 ZStack {
                     Circle()
                         .fill(
@@ -254,27 +248,23 @@ struct GameTile: View {
                 }
             }
             .padding(.bottom, 14)
-
-            // ── Row 2: Title ────────────────────────────────────────────
+            
             Text(title)
                 .font(.system(size: 22, weight: .black, design: .rounded))
                 .foregroundColor(.white)
                 .padding(.bottom, 4)
-
-            // ── Row 3: Subtitle ─────────────────────────────────────────
+            
             Text(subtitle)
                 .font(.system(size: 12, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.42))
                 .lineLimit(1)
                 .padding(.bottom, 16)
-
-            // ── Divider ─────────────────────────────────────────────────
+            
             Rectangle()
                 .fill(accentTop.opacity(0.15))
                 .frame(height: 1)
                 .padding(.bottom, 14)
-
-            // ── Row 4: Stats ────────────────────────────────────────────
+            
             HStack(spacing: 0) {
                 ForEach(Array(stats.enumerated()), id: \.offset) { i, stat in
                     VStack(spacing: 3) {
@@ -288,7 +278,7 @@ struct GameTile: View {
                             .foregroundColor(.white.opacity(0.32))
                     }
                     .frame(maxWidth: .infinity)
-
+                    
                     if i < stats.count - 1 {
                         Rectangle()
                             .fill(Color.white.opacity(0.08))
@@ -297,8 +287,7 @@ struct GameTile: View {
                 }
             }
             .padding(.bottom, 12)
-
-            // ── Row 5: Play cue ─────────────────────────────────────────
+            
             HStack {
                 Spacer()
                 HStack(spacing: 5) {
@@ -350,8 +339,4 @@ struct HomeTilePress: ButtonStyle {
             .opacity(configuration.isPressed ? 0.90 : 1.0)
             .animation(.spring(response: 0.20, dampingFraction: 0.65), value: configuration.isPressed)
     }
-}
-
-#Preview {
-    HomeView(showDailyChallenge: .constant(false))
 }
