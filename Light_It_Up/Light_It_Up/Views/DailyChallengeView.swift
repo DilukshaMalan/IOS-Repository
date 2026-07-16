@@ -3,10 +3,20 @@ import SwiftUI
 struct DailyChallengeView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var challengeManager = DailyChallengeManager()
-    @State private var showingGame = false
     @State private var selectedGame: GameMode?
     
-    // No need for @StateObject here - we'll create VMs when needed
+    @StateObject private var statsVM: StatsVM
+    @StateObject private var tapVM: TapFrenzyVM
+    @StateObject private var lightVM: LightItUpVM
+    @StateObject private var quizVM: QuizRushVM
+
+    init() {
+        let stats = StatsVM()
+        _statsVM = StateObject(wrappedValue: stats)
+        _tapVM = StateObject(wrappedValue: TapFrenzyVM(statsVM: stats))
+        _lightVM = StateObject(wrappedValue: LightItUpVM(statsVM: stats))
+        _quizVM = StateObject(wrappedValue: QuizRushVM(statsVM: stats))
+    }
     
     var body: some View {
         ZStack {
@@ -44,12 +54,10 @@ struct DailyChallengeView: View {
         .preferredColorScheme(.dark)
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .tabBar)
-        .sheet(isPresented: $showingGame) {
-            if let game = selectedGame {
-                NavigationView {
-                    gameDestination(for: game)
-                        .navigationBarHidden(true)
-                }
+        .sheet(item: $selectedGame) { game in
+            NavigationView {
+                gameDestination(for: game)
+                    .navigationBarHidden(true)
             }
         }
     }
@@ -57,24 +65,19 @@ struct DailyChallengeView: View {
     // MARK: - Game Destination
     @ViewBuilder
     func gameDestination(for game: GameMode) -> some View {
-        let statsVM = StatsVM()
-        
         switch game {
         case .tapFrenzy:
-            let vm = TapFrenzyVM(statsVM: statsVM)
-            TapFrenzyView(vm: vm)
+            TapFrenzyView(vm: tapVM)
                 .onDisappear {
                     checkChallengeCompletion()
                 }
         case .lightItUp:
-            let vm = LightItUpVM(statsVM: statsVM)
-            LightItUpView(vm: vm)
+            LightItUpView(vm: lightVM)
                 .onDisappear {
                     checkChallengeCompletion()
                 }
         case .quizRush:
-            let vm = QuizRushVM(statsVM: statsVM)
-            QuizRushView(vm: vm)
+            QuizRushView(vm: quizVM)
                 .onDisappear {
                     checkChallengeCompletion()
                 }
@@ -100,7 +103,7 @@ struct DailyChallengeView: View {
         case .tapFrenzy:
             key = "TapFrenzyHighScore"
         case .lightItUp:
-            key = "lightItUpHighScore"
+            key = "LightItUpHighScore"
         case .quizRush:
             key = "QuizRushHighScore"
         }
@@ -254,7 +257,6 @@ struct DailyChallengeView: View {
             if !challenge.isCompleted {
                 Button(action: {
                     selectedGame = challenge.gameMode
-                    showingGame = true
                 }) {
                     Text("Play Now →")
                         .font(.system(size: 16, weight: .bold, design: .rounded))

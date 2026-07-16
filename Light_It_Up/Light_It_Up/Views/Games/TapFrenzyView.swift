@@ -99,99 +99,101 @@ struct TapFrenzyView: View {
     @State private var baseSize: CGFloat = 130
     @State private var currentMessage: String? = nil
     
+    @State private var playAreaSize: CGSize = .zero
+    
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        GeometryReader { geometry in
-            ZStack {
-                meshBackground
+        ZStack {
+            meshBackground
 
-                VStack(spacing: 0) {
-                    // Top HUD with Back Button
-                    HStack {
-                        // Back Button
-                        Button(action: { dismiss() }) {
-                            HStack(spacing: 4) {
-                                Image(systemName: "chevron.left")
-                                    .font(.system(size: 16, weight: .semibold))
-                                Text("Back")
-                                    .font(.system(size: 14, weight: .medium))
-                            }
-                            .foregroundColor(.white.opacity(0.7))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            .background(.ultraThinMaterial)
-                            .cornerRadius(8)
+            VStack(spacing: 0) {
+                // Top HUD with Back Button
+                HStack {
+                    // Back Button
+                    Button(action: { dismiss() }) {
+                        HStack(spacing: 4) {
+                            Image(systemName: "chevron.left")
+                                .font(.system(size: 16, weight: .semibold))
+                            Text("Back")
+                                .font(.system(size: 14, weight: .medium))
                         }
-                        
-                        Spacer()
-                        
-                        // Score
-                        Label("\(points)", systemImage: "star.fill")
-                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .foregroundColor(.white.opacity(0.7))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(.ultraThinMaterial)
+                        .cornerRadius(8)
+                    }
+                    
+                    Spacer()
+                    
+                    // Score
+                    Label("\(points)", systemImage: "star.fill")
+                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .foregroundStyle(
+                            LinearGradient(colors: [.yellow, .orange], startPoint: .leading, endPoint: .trailing)
+                        )
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 60)
+                .padding(.bottom, 12)
+
+                // Rest of HUD
+                HStack {
+                    VStack(spacing: 1) {
+                        Text("BEST")
+                            .font(.system(size: 9, weight: .bold, design: .rounded))
+                            .foregroundColor(.white.opacity(0.35))
+                            .tracking(1)
+                        Text("\(vm.highScore)")
+                            .font(.system(size: 16, weight: .black, design: .rounded))
                             .foregroundStyle(
                                 LinearGradient(colors: [.yellow, .orange], startPoint: .leading, endPoint: .trailing)
                             )
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.top, 60)
-                    .padding(.bottom, 12)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Color.yellow.opacity(0.10))
+                    .clipShape(Capsule())
+                    .overlay(Capsule().stroke(Color.yellow.opacity(0.25), lineWidth: 1))
 
-                    // Rest of HUD
-                    HStack {
-                        VStack(spacing: 1) {
-                            Text("BEST")
-                                .font(.system(size: 9, weight: .bold, design: .rounded))
-                                .foregroundColor(.white.opacity(0.35))
-                                .tracking(1)
-                            Text("\(vm.highScore)")
-                                .font(.system(size: 16, weight: .black, design: .rounded))
-                                .foregroundStyle(
-                                    LinearGradient(colors: [.yellow, .orange], startPoint: .leading, endPoint: .trailing)
-                                )
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Color.yellow.opacity(0.10))
-                        .clipShape(Capsule())
-                        .overlay(Capsule().stroke(Color.yellow.opacity(0.25), lineWidth: 1))
+                    Spacer()
 
-                        Spacer()
-
-                        HStack(spacing: 6) {
-                            Image(systemName: "timer")
-                                .foregroundColor(timeRemaining <= 5 ? .red : .white)
-                            Text("\(timeRemaining)s")
-                                .font(.system(size: 20, weight: .bold, design: .rounded))
-                                .foregroundColor(timeRemaining <= 5 ? .red : .white)
-                                .animation(.easeInOut, value: timeRemaining)
-                                .scaleEffect(timeRemaining <= 5 ? 1.2 : 1.0)
-                        }
+                    HStack(spacing: 6) {
+                        Image(systemName: "timer")
+                            .foregroundColor(timeRemaining <= 5 ? .red : .white)
+                        Text("\(timeRemaining)s")
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
+                            .foregroundColor(timeRemaining <= 5 ? .red : .white)
+                            .animation(.easeInOut, value: timeRemaining)
+                            .scaleEffect(timeRemaining <= 5 ? 1.2 : 1.0)
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 16)
-                    .background(Color.black.opacity(0.30))
-                    .overlay(
-                        Divider()
-                            .background(Color.white.opacity(0.08)),
-                        alignment: .bottom
-                    )
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 16)
+                .background(Color.black.opacity(0.30))
+                .overlay(
+                    Divider()
+                        .background(Color.white.opacity(0.08)),
+                    alignment: .bottom
+                )
 
-                    // Play Area
+                // Play Area
+                GeometryReader { playAreaGeom in
                     ZStack {
                         if let msg = currentMessage {
                             EncouragePopup(message: msg)
                                 .zIndex(10)
-                                .position(x: geometry.size.width / 2, y: 60)
+                                .position(x: playAreaGeom.size.width / 2, y: 60)
                                 .animation(.spring(response: 0.3), value: currentMessage)
                         }
 
                         ForEach(buttons) { btn in
-                            gameButtonView(btn: btn, geometry: geometry)
+                            gameButtonView(btn: btn, playAreaSize: playAreaGeom.size)
                         }
 
                         if !gameStarted && !gameOver {
-                            startPrompt(geometry: geometry)
+                            startPrompt(in: playAreaGeom.size)
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -202,22 +204,47 @@ struct TapFrenzyView: View {
                             gameStartDate = Date()
                         }
                     }
+                    .onAppear {
+                        if playAreaGeom.size != .zero {
+                            self.playAreaSize = playAreaGeom.size
+                            spawnSingleButton(in: playAreaGeom.size)
+                        }
+                    }
+                    .onChange(of: playAreaGeom.size) { newSize in
+                        guard newSize != .zero else { return }
+                        let wasZero = (self.playAreaSize == .zero)
+                        self.playAreaSize = newSize
+                        if wasZero || buttons.isEmpty {
+                            spawnSingleButton(in: newSize)
+                        }
+                    }
                 }
-                .blur(radius: gameOver ? 6 : 0)
+            }
+            .blur(radius: gameOver ? 6 : 0)
 
-                if gameOver {
-                    scoreOverlay(geometry: geometry)
-                }
+            if gameOver {
+                scoreOverlay(in: playAreaSize)
             }
-            .onAppear {
-                spawnSingleButton(in: geometry.size)
-                points = vm.score
-                timeRemaining = vm.timeRemaining
+        }
+        .onAppear {
+            points = 0
+            timeRemaining = 20
+            baseSize = 130
+            gameStarted = false
+            gameOver = false
+            currentMessage = nil
+            newHighScore = false
+            vm.score = 0
+            vm.timeRemaining = 20
+            vm.isGameActive = false
+            showResult = false
+            if playAreaSize != .zero {
+                spawnSingleButton(in: playAreaSize)
             }
-            .onReceive(timer) { _ in
-                guard gameStarted && !gameOver else { return }
-                tickGame(in: geometry.size)
-            }
+        }
+        .onReceive(timer) { _ in
+            guard gameStarted && !gameOver else { return }
+            tickGame(in: playAreaSize)
         }
         .ignoresSafeArea()
         .toolbar(.hidden, for: .tabBar)
@@ -259,14 +286,14 @@ struct TapFrenzyView: View {
     }
 
     // MARK: - Start Prompt
-    func startPrompt(geometry: GeometryProxy) -> some View {
+    func startPrompt(in size: CGSize) -> some View {
         VStack(spacing: 14) {
             Text("TAP FRENZY")
                 .font(.system(size: 36, weight: .black, design: .rounded))
                 .foregroundStyle(
                     LinearGradient(colors: [.cyan, .purple], startPoint: .leading, endPoint: .trailing)
                 )
-            Text("Tap the \u{1F7E2} green button to earn points\nAvoid the \u{1F534} red button!")
+            Text("Tap the 🟢 green button to earn points\nAvoid the 🔴 red button!")
                 .font(.system(size: 15, weight: .medium, design: .rounded))
                 .foregroundColor(.white.opacity(0.7))
                 .multilineTextAlignment(.center)
@@ -277,17 +304,17 @@ struct TapFrenzyView: View {
         }
         .padding(30)
         .glassCard()
-        .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
+        .position(x: size.width / 2, y: size.height / 2)
     }
 
     // MARK: - Game Button View
-    func gameButtonView(btn: GameButton, geometry: GeometryProxy) -> some View {
+    func gameButtonView(btn: GameButton, playAreaSize: CGSize) -> some View {
         let color: Color = btn.isRed ? .red : .green
         let glowColor: Color = btn.isRed ? Color.red.opacity(0.6) : Color.green.opacity(0.6)
         let label: String = btn.isRed ? "✕" : "✓"
 
         return Button(action: {
-            handleTap(btn: btn, in: geometry.size)
+            handleTap(btn: btn, in: playAreaSize)
         }) {
             ZStack {
                 Circle()
@@ -328,6 +355,7 @@ struct TapFrenzyView: View {
         }
         .buttonStyle(TapScaleStyle())
         .disabled(gameOver)
+        .transition(.scale.combined(with: .opacity))
         .position(x: btn.x, y: btn.y)
         .animation(.spring(response: 0.25, dampingFraction: 0.7), value: btn.x)
         .animation(.spring(response: 0.25, dampingFraction: 0.7), value: btn.y)
@@ -335,7 +363,7 @@ struct TapFrenzyView: View {
     }
 
     // MARK: - Score Overlay
-    func scoreOverlay(geometry: GeometryProxy) -> some View {
+    func scoreOverlay(in size: CGSize) -> some View {
         ZStack {
             Color.black.opacity(0.55).ignoresSafeArea()
 
@@ -384,7 +412,7 @@ struct TapFrenzyView: View {
 
                 VStack(spacing: 12) {
                     Button(action: {
-                        resetGame(in: geometry.size)
+                        resetGame(in: size)
                     }) {
                         Text("Play Again")
                             .font(.system(size: 17, weight: .bold, design: .rounded))
@@ -474,10 +502,11 @@ struct TapFrenzyView: View {
         }
 
         if timeRemaining == 0 {
+            let isNewBest = points > vm.highScore
             vm.score = points
             vm.endGame()
             
-            if points > vm.highScore {
+            if isNewBest {
                 newHighScore = true
             }
             
@@ -529,24 +558,30 @@ struct TapFrenzyView: View {
     // MARK: - Button Spawn Helpers
 
     func safeX(size: CGSize, pad: CGFloat) -> CGFloat {
-        CGFloat.random(in: pad...(size.width - pad))
+        let minX = min(pad, size.width / 2)
+        let maxX = max(size.width - pad, size.width / 2)
+        return CGFloat.random(in: minX...maxX)
     }
 
     func safeY(size: CGSize, pad: CGFloat) -> CGFloat {
-        CGFloat.random(in: (pad + 110)...(size.height - pad - 30))
+        let minY = min(pad + 10, size.height / 2)
+        let maxY = max(size.height - pad - 40, size.height / 2)
+        return CGFloat.random(in: minY...maxY)
     }
 
     func spawnSingleButton(in size: CGSize) {
         let sz = baseSize
         let pad = sz / 2 + 20
-        buttons = [
-            GameButton(
-                x: safeX(size: size, pad: pad),
-                y: safeY(size: size, pad: pad),
-                size: sz,
-                isRed: false
-            )
-        ]
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+            buttons = [
+                GameButton(
+                    x: safeX(size: size, pad: pad),
+                    y: safeY(size: size, pad: pad),
+                    size: sz,
+                    isRed: false
+                )
+            ]
+        }
     }
 
     func spawnTwoButtons(in size: CGSize) {
@@ -568,18 +603,22 @@ struct TapFrenzyView: View {
             size: greenSize,
             isRed: false
         )
-        buttons = [redBtn, greenBtn]
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+            buttons = [redBtn, greenBtn]
+        }
     }
 
     func moveAllButtonsRandomly(in size: CGSize) {
-        buttons = buttons.map { btn in
-            let pad = btn.size / 2 + 20
-            return GameButton(
-                x: safeX(size: size, pad: pad),
-                y: safeY(size: size, pad: pad),
-                size: btn.size,
-                isRed: btn.isRed
-            )
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+            buttons = buttons.map { btn in
+                let pad = btn.size / 2 + 20
+                return GameButton(
+                    x: safeX(size: size, pad: pad),
+                    y: safeY(size: size, pad: pad),
+                    size: btn.size,
+                    isRed: btn.isRed
+                )
+            }
         }
     }
 

@@ -16,16 +16,39 @@ struct StatsTab: View {
                     }
                 }
                 
-                // High Scores
+                // High Scores with Bar Graph
                 Section("High Scores") {
+                    let maxScore = statsVM.highScores.values.max() ?? 1
+                    
                     ForEach(GameMode.allCases, id: \.self) { mode in
-                        HStack {
-                            Label(mode.rawValue, systemImage: mode.iconName)
-                            Spacer()
-                            Text("\(statsVM.highScores[mode] ?? 0)")
-                                .foregroundColor(.secondary)
-                                .bold()
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Label(mode.rawValue, systemImage: mode.iconName)
+                                Spacer()
+                                Text("\(statsVM.highScores[mode] ?? 0)")
+                                    .foregroundColor(.secondary)
+                                    .bold()
+                            }
+                            
+                            GeometryReader { geometry in
+                                let score = statsVM.highScores[mode] ?? 0
+                                let barWidth = maxScore > 0
+                                    ? geometry.size.width * CGFloat(score) / CGFloat(maxScore)
+                                    : 0
+                                
+                                ZStack(alignment: .leading) {
+                                    RoundedRectangle(cornerRadius: 5)
+                                        .fill(Color.gray.opacity(0.2))
+                                        .frame(height: 8)
+                                    
+                                    RoundedRectangle(cornerRadius: 5)
+                                        .fill(Color.blue)
+                                        .frame(width: barWidth, height: 8)
+                                }
+                            }
+                            .frame(height: 8)
                         }
+                        .padding(.vertical, 5)
                     }
                 }
                 
@@ -39,11 +62,17 @@ struct StatsTab: View {
                         ForEach(statsVM.recentSessions) { session in
                             VStack(alignment: .leading) {
                                 HStack {
-                                    Label(session.gameMode.rawValue, systemImage: session.gameMode.iconName)
+                                    Label(
+                                        session.gameMode.rawValue,
+                                        systemImage: session.gameMode.iconName
+                                    )
+                                    
                                     Spacer()
+                                    
                                     Text("\(session.score)")
                                         .bold()
                                 }
+                                
                                 Text(session.formattedDate)
                                     .font(.caption)
                                     .foregroundColor(.secondary)

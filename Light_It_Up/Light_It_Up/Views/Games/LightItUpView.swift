@@ -85,7 +85,7 @@ struct LightItUpView: View {
     @Environment(\.dismiss) var dismiss
     
     // High Score
-    @AppStorage("lightItUpHighScore") private var highScore: Int = 0
+    @AppStorage("LightItUpHighScore") private var highScore: Int = 0
     
     // Navigation
     @State private var screen: AppScreen = .modeSelect
@@ -437,21 +437,24 @@ struct LightItUpView: View {
                 
                 Spacer(minLength: 4)
                 
-                // Flash feedback
-                if let msg = flashMessage {
-                    Text(msg)
-                        .font(.system(size: 18, weight: .black, design: .rounded))
-                        .foregroundColor(flashColor)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 6)
-                        .background(flashColor.opacity(0.12))
-                        .clipShape(Capsule())
-                        .overlay(Capsule().stroke(flashColor.opacity(0.4), lineWidth: 1))
-                        .transition(.asymmetric(
-                            insertion: .scale(scale: 0.6).combined(with: .opacity),
-                            removal: .move(edge: .top).combined(with: .opacity)
-                        ))
+                // Flash feedback container
+                ZStack {
+                    if let msg = flashMessage {
+                        Text(msg)
+                            .font(.system(size: 18, weight: .black, design: .rounded))
+                            .foregroundColor(flashColor)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 6)
+                            .background(flashColor.opacity(0.12))
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(flashColor.opacity(0.4), lineWidth: 1))
+                            .transition(.asymmetric(
+                                insertion: .scale(scale: 0.6).combined(with: .opacity),
+                                removal: .move(edge: .top).combined(with: .opacity)
+                            ))
+                    }
                 }
+                .frame(height: 40)
                 
                 // Grid
                 gridView(geo: geo)

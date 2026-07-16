@@ -24,7 +24,7 @@ class LocationService: NSObject, ObservableObject, CLLocationManagerDelegate {
     private func handleAuthorizationStatus(_ status: CLAuthorizationStatus) {
         switch status {
         case .notDetermined:
-            errorMessage = "Location permission not determined"
+            errorMessage = nil
             isAuthorized = false
         case .restricted:
             errorMessage = "Location access restricted"

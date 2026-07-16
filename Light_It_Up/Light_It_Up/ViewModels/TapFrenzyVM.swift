@@ -4,7 +4,7 @@ import Combine
 @MainActor
 class TapFrenzyVM: ObservableObject {
     @Published var score = 0
-    @Published var timeRemaining = 30
+    @Published var timeRemaining = 20
     @Published var isGameActive = false
     @Published var highScore = 0
     
@@ -19,7 +19,7 @@ class TapFrenzyVM: ObservableObject {
     
     func startGame() {
         score = 0
-        timeRemaining = 30
+        timeRemaining = 20
         isGameActive = true
         
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
@@ -47,7 +47,7 @@ class TapFrenzyVM: ObservableObject {
         let session = GameSession(
             gameMode: .tapFrenzy,
             score: score,
-            duration: 30.0,
+            duration: 20.0,
             date: Date()
         )
         statsVM.saveSession(session)

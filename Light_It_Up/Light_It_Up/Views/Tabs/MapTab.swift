@@ -257,19 +257,15 @@ struct MapTab: View {
     
     // MARK: - Update Annotations
     private func updateAnnotations() {
-        // Create annotations for recent sessions
-        // In a real app, you'd store coordinates with each session
-        // For demo, we'll use the current location if available
-        if let location = locationService.currentLocation {
-            annotations = gameSessions.prefix(5).enumerated().map { index, session in
-                // Offset each annotation slightly so they don't overlap
-                let offset = Double(index) * 0.0005
-                let coordinate = CLLocationCoordinate2D(
-                    latitude: location.coordinate.latitude + offset,
-                    longitude: location.coordinate.longitude + offset
-                )
-                return GameSessionAnnotation(coordinate: coordinate, session: session)
-            }
+        let baseCoordinate = locationService.currentLocation?.coordinate ?? region.center
+        annotations = gameSessions.prefix(5).enumerated().map { index, session in
+            // Offset each annotation slightly so they don't overlap
+            let offset = Double(index) * 0.0005
+            let coordinate = CLLocationCoordinate2D(
+                latitude: baseCoordinate.latitude + offset,
+                longitude: baseCoordinate.longitude + offset
+            )
+            return GameSessionAnnotation(coordinate: coordinate, session: session)
         }
     }
     

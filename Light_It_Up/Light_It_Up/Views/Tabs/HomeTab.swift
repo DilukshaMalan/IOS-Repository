@@ -7,8 +7,8 @@ struct HomeTab: View {
     @StateObject private var quizVM: QuizRushVM
     @State private var showDailyChallenge = false
     
-    @AppStorage("tapFrenzyHighScore") private var tapFrenzyBest: Int = 0
-    @AppStorage("lightItUpHighScore") private var lightItUpBest: Int = 0
+    @AppStorage("TapFrenzyHighScore") private var tapFrenzyBest: Int = 0
+    @AppStorage("LightItUpHighScore") private var lightItUpBest: Int = 0
     @AppStorage("QuizRushHighScore") private var quizBest: Int = 0
     
     init() {

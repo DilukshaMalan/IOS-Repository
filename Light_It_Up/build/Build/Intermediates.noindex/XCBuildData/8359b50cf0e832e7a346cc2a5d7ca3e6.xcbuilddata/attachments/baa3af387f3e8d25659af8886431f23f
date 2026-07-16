@@ -1,0 +1,249 @@
+{
+  "" : {
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/Light_It_Up-primary.dia",
+    "emit-module-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/Light_It_Up-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/Light_It_Up-primary-emit-module.dia",
+    "pch" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/Light_It_Up-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/Light_It_Up-primary.swiftdeps"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Models/DailyChallenge.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallenge~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Models/GameMode.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameMode~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Models/GameSession.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GameSession~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Models/TriviaQuestion.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaQuestion~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/PlayHubApp/ContentView.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ContentView~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/PlayHubApp/PlayHubApp.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/PlayHubApp~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Services/LocationService.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LocationService~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Services/NotificationService.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/NotificationService~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Services/TriviaAPI.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TriviaAPI~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/ViewModels/LightItUpVM.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpVM~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/ViewModels/QuizRushVM.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushVM~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/ViewModels/StatsVM.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsVM~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/ViewModels/TapFrenzyVM.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyVM~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/DailyChallengeView.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/DailyChallengeView~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Games/LightItUpView.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/LightItUpView~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Games/QuizRushView.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/QuizRushView~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Games/TapFrenzyView.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/TapFrenzyView~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Shared/ResultView.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ResultView~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Shared/ScoreBadge.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/ScoreBadge~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Tabs/HomeTab.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/HomeTab~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Tabs/MapTab.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/MapTab~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Tabs/SettingsTab.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/SettingsTab~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/Light_It_Up/Views/Tabs/StatsTab.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/StatsTab~partial.swiftmodule"
+  },
+  "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/student2/devmalan/Freature-Branch/IOS-Repository/Light_It_Up/build/Build/Intermediates.noindex/Light_It_Up.build/Debug-iphoneos/Light_It_Up.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}

@@ -70,7 +70,7 @@ struct QuizRushView: View {
                         .buttonStyle(.borderedProminent)
                     }
                     .frame(maxHeight: .infinity)
-                } else if !vm.isGameActive && vm.questions.isEmpty {
+                } else if !vm.isGameActive {
                     // Start Screen
                     VStack(spacing: 30) {
                         Image(systemName: "questionmark.circle.fill")
@@ -213,7 +213,7 @@ struct QuizRushView: View {
             Text("Final Score: \(vm.score)/\(vm.questions.count * 10)\nHigh Score: \(vm.highScore)")
         }
         .onChange(of: vm.isGameActive) { newValue in
-            if !newValue && vm.questions.count > 0 && !vm.questions.isEmpty {
+            if !newValue && vm.questions.count > 0 && !vm.questions.isEmpty && vm.currentQuestionIndex >= vm.questions.count {
                 showResult = true
             }
         }

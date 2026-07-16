@@ -108,9 +108,9 @@ struct SettingsTab: View {
     
     private func clearStats() {
         UserDefaults.standard.removeObject(forKey: "GameSessions")
-        // Reset all high scores
-        for mode in GameMode.allCases {
-            UserDefaults.standard.removeObject(forKey: "\(mode.rawValue)HighScore")
+        let keys = ["TapFrenzyHighScore", "LightItUpHighScore", "QuizRushHighScore"]
+        for key in keys {
+            UserDefaults.standard.removeObject(forKey: key)
         }
         notificationMessage = "All stats cleared"
         showingNotificationAlert = true
