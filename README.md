@@ -1,15 +1,26 @@
-# PlayHub — iOS Game App
-### Built with SwiftUI · iOS 17+ · Xcode 15+
-
 ---
 
 ## COBSCCOM251P-015
 
 ---
+# PlayHub — iOS Game App
+### Built with SwiftUI · iOS 17+ · Xcode 15+
+
+---
+
+## Table of Contents
+1. [App Overview](#app-overview)
+2. [Folder Structure](#folder-structure)
+3. [Core Game Features](#core-game-features)
+4. [Extra Features](#extra-features)
+5. [Technical Features](#technical-features)
+6. [Reflection](#reflection)
+
+---
 
 ## App Overview
 
-
+PlayHub is a multi-game iOS arcade app featuring three mini-games — Tap Frenzy, Grid Flash (Light It Up), and Quiz Brain (Quiz Rush) — wrapped in a polished tab-based shell with stats tracking, live map history, daily challenges, notifications, and social sharing.
 
 ---
 
@@ -70,7 +81,7 @@ PlayHubApp/
 - High score persisted across sessions using `@AppStorage`
 - New High Score banner shown on game over if record is beaten
 - Score visible in HUD bar alongside best score during play
-- Game over overlay with final score, best score display ,Share score and Play Again button
+- Game over overlay with final score, best score display and Play Again button
 
 ### 2. Grid Flash (Light It Up)
 - Grid of dark tiles — tiles randomly light up blue one by one
@@ -203,48 +214,71 @@ PlayHubApp/
 - All screens use `.preferredColorScheme(.dark)`
 - Toolbar background hidden for seamless background bleed
 
+---
+
+## Technical Features
+
+- **SwiftUI** — entire UI built declaratively with SwiftUI views and modifiers
+- **`@AppStorage`** — high scores and settings persisted in `UserDefaults` automatically
+- **`@Observable` macro** — used in `QuizService` (iOS 17+), replacing `ObservableObject`/`@Published`
+- **`async/await`** — `TriviaAPI.fetchRounds()` uses Swift concurrency for network calls
+- **`SessionStore` singleton** — central `ObservableObject` persisting sessions as JSON in `UserDefaults`
+- **CoreLocation** — `LocationService` records GPS coordinate at game end for map pins
+- **MapKit** — `Map` view with custom `MapAnnotation` per session, `MKCoordinateRegion` zoom control
+- **`UNUserNotificationCenter`** — local notifications with `UNCalendarNotificationTrigger` for daily repeat
+- **`ShareLink`** — native iOS share sheet integration (no third-party dependencies)
+- **`Combine`** — `Timer.publish` used for countdown timers in Tap Frenzy and Grid Flash
+- **`AnyCancellable`** — tile and countdown timers managed with cancellable subscriptions in Grid Flash
+- **JSON decoding** — `Codable` + `JSONDecoder` / `JSONEncoder` for session persistence and API parsing
+- **HTML entity decoding** — custom `String` extension decodes 20 HTML entities from trivia API
+- **`Equatable` conformance** — manually implemented on `LoadState` enum (associated values) for `onChange`
+- **`NavigationStack`** — modern navigation used in every tab (replaces deprecated `NavigationView`)
+- **`confirmationDialog`** — native destructive confirmation for reset actions
+- **`presentationDetents`** — half/full sheet for daily challenge using `.medium` and `.large`
+- **MVVM architecture** — ViewModels in `ViewModels/` folder own all logic, views are purely reactive
+- **Clean folder structure** — Models / ViewModels / Services / Views (Tabs, Games, Shared) separation
+
+---
 
 ## Reflection
 
-### What went well
+### What Went Well
 
-- **Architecture decisions paid off early** — separating `SessionStore`, `LocationService`, and `NotificationService` as singletons made wiring them into multiple views very clean. Adding a new game only requires calling `SessionStore.shared.saveSession()` in one place.
+Building PlayHub was a genuine learning journey from the ground up in SwiftUI. The decision to separate `SessionStore`, `LocationService`, and `NotificationService` as singletons paid off early and proved invaluable — each service could be wired into any view with a single line, and adding new game modes later required no structural changes. `SessionStore.shared.saveSession()` became the one consistent contract between every game and the rest of the app.
 
-- **`@AppStorage` for high scores was the right call** — it required zero boilerplate, persists automatically, and updates `HomeView` tiles, `HighScoreView`, and in-game HUDs all simultaneously with no manual refresh needed.
+Using `@AppStorage` for high scores was the right call. It required zero boilerplate, persisted automatically across launches, and meant that `HomeView` tiles, `HighScoreView`, and in-game HUDs all stayed in sync without any manual refresh logic. Every time a player beats their record, every part of the app that displays it simply updates.
 
-- **`@Observable` macro simplified Quiz networking** — switching from `ObservableObject` + `@Published` to `@Observable` eliminated the Combine import dependency that was causing compiler errors and made the `QuizService` much cleaner.
+The `@Observable` macro is something I am particularly proud of choosing for `QuizService`. Early drafts used `ObservableObject` with `@Published`, which required a Combine import that was causing a compiler error chain — `ObservableObject` conformance failing, `@Published` unavailable, and the view not updating. Switching to `@Observable` eliminated all three issues at once and made the service significantly cleaner and easier to reason about.
 
-- **Glassmorphism design system scaled well** — defining glass card styles as `ViewModifier` extensions (`GlassCard`, `GlassPanel`, `QuizGlassModifier`) meant all screens stayed visually consistent without duplicating code.
+Defining the glassmorphism design system as reusable `ViewModifier` extensions (`GlassCard`, `GlassPanel`, `QuizGlassModifier`) meant that every new screen automatically inherited the same visual language. Adding the Stats tab, Settings tab, and High Score page later required no design decisions — the components were already there.
 
-- **`ShareLink` was effortless** — native iOS sharing required no third-party library, handled all platforms (iMessage, Instagram, AirDrop, etc.) automatically, and the custom message per game made it feel personalised.
+Integrating `ShareLink` for score sharing was far smoother than expected. The native API handled every platform — iMessage, WhatsApp, Instagram, AirDrop — with no third-party dependency, and adding a personalised message per game gave each share a context that felt natural rather than generic.
 
-### Challenges faced
+### Challenges Faced
 
-- **`@MainActor` + `ObservableObject` conflict** — placing `@MainActor` on the `QuizService` class caused a Swift compiler error because the actor isolation conflicted with `ObservableObject`'s publisher synthesis. This was resolved by moving `@MainActor` to only the `fetchQuestions()` method, and later fully resolved by switching to the `@Observable` macro.
+The `@MainActor` and concurrency model was the steepest learning curve. Placing `@MainActor` on the `QuizService` class caused a Swift compiler error because the actor isolation conflicted with `ObservableObject`'s internal publisher synthesis. The solution went through two stages — first moving `@MainActor` to only the `fetchQuestions()` method, then fully resolving it by switching to `@Observable` which has no such conflict.
 
-- **`LoadState` enum `onChange` error** — `onChange(of:)` requires the watched value to be `Equatable`. Because `LoadState` had associated values (`.loaded([QuizRound])`, `.failed(String)`), Swift couldn't auto-synthesise `==`. Writing a custom `static func ==` implementation solved this cleanly.
+Cross-state communication between the quiz load state and the view was tricky. `onChange(of:)` requires the watched value to conform to `Equatable`, but `LoadState` had associated values — `.loaded([QuizRound])` and `.failed(String)` — which Swift cannot auto-synthesise `==` for. Writing a custom `static func ==` that compares cases by identity and content solved this cleanly without losing type safety.
 
-- **Notification bell overlapping content** — the original implementation placed the bell as a floating `ZStack` overlay in `MainTabView` with hardcoded `.padding(.top, 58)`. This overlapped game content on different screen sizes. The fix was to pass a `@Binding<Bool>` into `HomeView` and place the bell in the native `NavigationStack` toolbar using `ToolbarItem(placement: .topBarLeading)`.
+The notification bell overlapping content was an alignment problem that exposed a broader layout mistake. The original implementation placed the bell as a floating `ZStack` overlay in `MainTabView` with a hardcoded `.padding(.top, 58)`, which broke on different device sizes and overlapped game content. The correct fix was to pass a `@Binding<Bool>` into `HomeView` and place the bell inside the native `NavigationStack` toolbar using `ToolbarItem(placement: .topBarLeading)`, which SwiftUI positions correctly on every device automatically.
 
-- **Tab bar visible inside games** — games are pushed via `NavigationLink` inside a `NavigationStack` inside a `TabView`. SwiftUI does not hide the tab bar automatically on push. Adding `.toolbar(.hidden, for: .tabBar)` to each game view root fixed this cleanly.
+The tab bar staying visible inside games was non-obvious. SwiftUI does not automatically hide the tab bar when pushing a view onto a `NavigationStack` that lives inside a `TabView`. The fix — adding `.toolbar(.hidden, for: .tabBar)` to each game view's root — was simple once discovered, but required understanding that the modifier must live on the pushed destination view, not on the `NavigationLink` itself.
 
-- **Map auto-zoom for new pins** — the initial `onAppear` zoom only ran once and used a span of `0.5` (too wide to see the pin clearly). The fix required both tightening the span to `0.012` (street level) and adding `onChange(of: store.sessions.count)` to re-zoom whenever a new session is saved, plus a delayed auto-select so the detail card opens without the user tapping.
+The Open Trivia DB integration surfaced several edge cases that are easy to miss. Questions are returned with HTML entity encoding (`&amp;`, `&#039;`, `&ldquo;`, etc.) that displayed as raw strings without decoding. A custom `String.htmlDecoded` extension covering 20 common entities was added to `TriviaQuestion`, and the API's `response_code` field required individual handling for rate limiting (code 5) and no-results (code 1) rather than treating all non-zero codes the same.
 
-- **HTML entities in quiz questions** — the Open Trivia DB API returns questions with HTML-encoded characters (`&amp;`, `&#039;`, `&ldquo;`, etc.). Without decoding, these displayed as raw strings. A custom `String.htmlDecoded` extension handling 20 common entities was added to `TriviaQuestion`.
+The map auto-zoom was a two-part problem. The initial `onAppear` zoom ran once with a span of `0.5` — wide enough that the pin was a tiny dot. Tightening the span to `0.012` brought it to street level, but new sessions added during a session still did not trigger a re-zoom. Adding `onChange(of: store.sessions.count)` solved the second part, and a delayed auto-select after zoom meant the detail card opened automatically without the user needing to find and tap the pin.
 
-- **TapFrenzy "tap anywhere" not working** — the start prompt instructed users to "tap anywhere" but only the button itself triggered game start. The `ZStack` had `.contentShape(Rectangle())` but no `.onTapGesture`. Adding the gesture handler on the play area ZStack fixed the inconsistency.
+### What I Would Do Differently
 
-### What I would improve with more time
+- **Complete the MVVM migration** — `TapFrenzyVM` was extracted during refactoring but `LightItUpVM`, `QuizRushVM`, and `StatsVM` remain as logic mixed inside views. Completing this would make every view a pure layout layer with zero business logic and greatly improve testability.
 
-- **Full MVVM migration** — ViewModels were created for Tap Frenzy (`TapFrenzyVM`) during refactoring but `LightItUpVM`, `QuizRushVM`, and `StatsVM` were planned but not fully migrated. Completing this would make each view a pure layout layer with zero business logic.
+- **Use `SwiftData` instead of `UserDefaults` for sessions** — Storing an array of `Codable` structs in `UserDefaults` works at this scale, but a proper `SwiftData` model store would give free iCloud sync via CloudKit, safer schema migrations, and proper querying without manual JSON encoding.
 
-- **Offline quiz cache** — currently if there is no internet, the quiz shows an error. Caching the last fetched question set in `UserDefaults` would allow the game to run offline.
+- **Add unit tests for ViewModels** — The score calculation, streak logic, tile spawn rules, and answer validation are all deterministic functions that are ideal for unit testing. No test target was set up due to time constraints, but `XCTestCase` coverage of these functions would have caught several bugs earlier.
 
-- **Unit tests** — game logic functions (`selectAnswer`, `tickGame`, `endLevel`, `zoomToLatestPin`) are good candidates for unit tests. Writing `XCTestCase` tests for the ViewModels would improve confidence in score calculations and streak logic.
+- **Implement an offline trivia cache** — Currently if there is no internet connection, Quiz Brain shows an error screen. Bundling a fallback set of questions or caching the last successful API response in `UserDefaults` would allow the game to be played in low-connectivity environments.
 
-- **Haptic feedback** — adding `UIImpactFeedbackGenerator` on correct taps, button spawns and game over would make the game feel significantly more physical and satisfying.
-
-- **iCloud sync** — replacing `UserDefaults` with `NSUbiquitousKeyValueStore` or CloudKit would let high scores and session history sync across a player's iPhone and iPad.
+- **Extract colour tokens into an Asset Catalog** — Colours are defined inline throughout the codebase using `Color(red:green:blue:)` values. A named colour asset catalog would make theme changes a single-point edit and support dynamic light/dark mode switching if that were added later.
 
 - **Animated onboarding** — a first-launch walkthrough explaining each game mode would improve new user experience, especially for Grid Flash which has a less obvious mechanic.
 
